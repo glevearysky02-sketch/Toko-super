@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ShopSuper</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+<div class="app shop">
+  <header class="top">
+    <div class="brand">
+      <div class="logo">S</div>
+      <div><small>Selamat datang</small><b id="brand-name">ShopSuper</b></div>
+    </div>
+    <button class="icon-btn" id="btn-cart-top" aria-label="Keranjang">
+      🛒<span class="badge" id="badge-top">0</span>
+    </button>
+  </header>
+
+  <div class="searchrow">
+    <label class="search"><span>🔍</span><input id="q" type="search" placeholder="Cari produk, kategori..."></label>
+    <button class="sort" id="sort">Terbaru</button>
+  </div>
+
+  <nav class="chips" id="chips"></nav>
+
+  <section class="banner">
+    <h2 id="banner-title"></h2>
+    <p id="banner-sub"></p>
+    <button class="cta" id="banner-cta"></button>
+  </section>
+
+  <div class="sec"><b>Featured Products</b><span id="count"></span></div>
+  <div class="grid" id="grid"></div>
+  <p class="empty" id="empty" hidden>Produk tidak ditemukan</p>
+</div>
+
+<div class="cartbar" id="cartbar" hidden>
+  <span>Lihat keranjang <em class="n" id="cart-n">0</em></span>
+  <b id="cart-sum">Rp 0</b>
+</div>
+
+<nav class="bnav">
+  <button class="on" data-nav="home">🏠<span>Beranda</span></button>
+  <button data-nav="search">🔍<span>Cari</span></button>
+  <button data-nav="cart">🛒<span>Keranjang</span></button>
+  <button data-nav="admin">👤<span>Admin</span></button>
+</nav>
+
+<div class="sheet" id="sheet" hidden>
+  <div class="sheet-bg" data-close></div>
+  <div class="sheet-box">
+    <div class="sheet-head"><b>Keranjang</b><button class="icon-btn" data-close aria-label="Tutup">✕</button></div>
+    <div id="cart-items"></div>
+    <form id="checkout" class="form">
+      <input id="f-name" placeholder="Nama lengkap" required>
+      <textarea id="f-addr" rows="3" placeholder="Alamat pengiriman" required></textarea>
+      <textarea id="f-notes" rows="2" placeholder="Catatan tambahan (opsional)"></textarea>
+    </form>
+    <div class="sum"><span>Total</span><b id="cart-total">Rp 0</b></div>
+    <button class="wa" type="submit" form="checkout">Pesan via WhatsApp</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="js/config.js"></script>
+<script src="js/common.js"></script>
+<script src="js/shop.js"></script>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ShopSuper Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body class="admin-page">
+
+<div class="admin">
+
+  <!-- LOGIN -->
+  <section class="card-box login" id="login" hidden>
+    <h2>Login Admin</h2>
+    <form id="login-form" class="form">
+      <input id="l-email" type="email" placeholder="Email" required>
+      <input id="l-pass" type="password" placeholder="Password" required>
+      <button class="pbtn wide">Masuk</button>
+    </form>
+  </section>
+
+  <!-- DASHBOARD -->
+  <section id="dash" hidden>
+    <div class="dash-head">
+      <h2>Dashboard ShopSuper</h2>
+      <button class="ghost" id="logout">Keluar</button>
+    </div>
+
+    <nav class="tabs">
+      <button data-tab="products" class="on">Produk</button>
+      <button data-tab="add">Tambah Produk</button>
+      <button data-tab="orders">Pesanan</button>
+      <button data-tab="settings">Pengaturan</button>
+    </nav>
+
+    <!-- PRODUK -->
+    <div class="card-box panel" id="p-products">
+      <div class="tablewrap">
+        <table>
+          <thead>
+            <tr><th></th><th>Produk</th><th>Harga</th><th>Stok</th><th>Status</th><th></th></tr>
+          </thead>
+          <tbody id="p-table"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- TAMBAH / EDIT -->
+    <div class="card-box panel" id="p-add" hidden>
+      <h3 id="pf-title">Tambah produk baru</h3>
+      <form id="pf" class="form">
+        <div class="fgrid">
+          <input id="pf-name" placeholder="Nama produk" required>
+          <input id="pf-cat" list="cats" placeholder="Kategori (Baju, Sepatu, Aksesoris)" required>
+          <input id="pf-price" type="number" min="0" placeholder="Harga (Rp)" required>
+          <input id="pf-stock" type="number" min="0" placeholder="Stok" required>
+        </div>
+        <textarea id="pf-desc" rows="3" placeholder="Deskripsi singkat"></textarea>
+        <label class="chk"><input id="pf-active" type="checkbox" checked> Tampilkan di toko</label>
+        <div class="imgrow">
+          <img id="pf-prev" class="preview" alt="">
+          <input id="pf-file" type="file" accept="image/*">
+        </div>
+        <input type="hidden" id="pf-img">
+        <div class="btns">
+          <button class="pbtn" id="pf-save">Simpan</button>
+          <button type="button" class="ghost" id="pf-cancel">Batal</button>
+        </div>
+      </form>
+      <datalist id="cats"></datalist>
+    </div>
+
+    <!-- PESANAN -->
+    <div class="card-box panel" id="p-orders" hidden>
+      <div id="o-list"></div>
+    </div>
+
+    <!-- PENGATURAN -->
+    <div class="card-box panel" id="p-settings" hidden>
+      <form id="s-form" class="form">
+        <label>Nama toko</label>
+        <input id="s-name" required>
+        <label>Nomor WhatsApp owner (format 62..., tanpa +)</label>
+        <input id="s-wa" required>
+        <label>Template pesan</label>
+        <textarea id="s-tpl" rows="7"></textarea>
+        <small class="hint">Placeholder: {store} {items} {total} {name} {address} {notes}</small>
+        <button class="pbtn">Simpan pengaturan</button>
+      </form>
+    </div>
+  </section>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="../js/config.js"></script>
+<script src="../js/common.js"></script>
+<script src="../js/admin.js"></script>
+</body>
+  </html>
